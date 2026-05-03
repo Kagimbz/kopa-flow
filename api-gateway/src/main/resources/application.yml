@@ -1,0 +1,82 @@
+server:
+  port: 1738
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          # ------------- Route definitions -------------
+          # Each route:
+          #   id         - logical name (used in logs)
+          #   uri        - downstream service base URL
+          #   predicates - what request paths to match
+          #   filters    - path rewrite / header manipulation
+          #
+          # StripPrefix=1 removes the first path segment so that:
+          #   /products/api/v1/products -> http://product-service:8081/api/v1/products
+          routes:
+
+            # ------------- Product Service -------------
+            - id: product-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/products/**
+              filters:
+                - StripPrefix=1
+
+            # ------------- Customer Service -------------
+            - id: customer-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/customers/**
+              filters:
+                - StripPrefix=1
+
+            # ------------- Loan Service -------------
+            - id: loan-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=/loans/**
+              filters:
+                - StripPrefix=1
+
+            # ------------- Notification Service -------------
+            - id: notification-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=/notifications/**
+              filters:
+                - StripPrefix=1
+
+#        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+
+          default-filters:
+            # Add a request-id header for distributed tracing
+            - AddRequestHeader=X-Gateway-Source, api-gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.kagimbz.api_gateway: DEBUG
