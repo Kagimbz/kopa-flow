@@ -1,6 +1,6 @@
 # KopaFlow - Lending Application
 
-A Java 21 / Spring Boot 4.0.6 microservices lending platform covering loan product configuration, customer management, loan disbursement, repayment, automated sweep jobs, and async multichannel notifications.
+A Java 21 / Spring Boot 4.0.6 microservices lending platform covering loan product configuration, customer management, loan disbursement, repayment, automated sweep jobs and async multichannel notifications.
 
 ---
 
@@ -102,7 +102,7 @@ docker exec kopa-kafka kafka-topics.sh --create --topic loan-events \
 | `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092`                     | Kafka broker                           |
 | `MAIL_HOST`               | `localhost`                          | Required for real email                |
 | `MAIL_PORT`               | `1025`                               | Required for real email                |
-| `MAIL_USERNAME`           | —                                    | Required for real email                |
+| `MAIL_USERNAME`           | `no-reply@kopaflow.com`              | Required for real email                |
 | `MAIL_PASSWORD`           | —                                    | App Password (Required for real email) |
 | `ZIPKIN_URL`              | `http://localhost:9411/api/v2/spans` | Tracing collector                      |
 
@@ -220,7 +220,7 @@ POST /api/v1/products
 | PATCH  | `/api/v1/customers/{id}/balance`    | Sync balance (internal) |
 | DELETE | `/api/v1/customers/{id}`            | Deactivate customer     |
 
-**Example — create customer:**
+**Example - create customer:**
 POST /api/v1/customers
 ```json
 {
@@ -252,7 +252,7 @@ PATCH /api/v1/customers/1/loan-limit
 | Method | Endpoint                              | Description             |
 |--------|---------------------------------------|-------------------------|
 | POST   | `/api/v1/loans`                       | Create loan (PENDING)   |
-| POST   | `/api/v1/loans/{id}/disburse`         | Disburse → ACTIVE       |
+| POST   | `/api/v1/loans/{id}/disburse`         | Disburse -> ACTIVE      |
 | POST   | `/api/v1/loans/{id}/repayments`       | Process repayment       |
 | POST   | `/api/v1/loans/{id}/cancel`           | Cancel loan             |
 | POST   | `/api/v1/loans/{id}/write-off`        | Write off loan          |
@@ -397,15 +397,15 @@ Tests use Mockito to mock all repositories and external service clients. All fou
 
 ```
 kopa-flow/
-├── pom.xml                    ← parent POM
-├── common-lib/                ← shared enums, DTOs, events, exceptions
-├── product-service/           ← :8081 | kopa_flow_products
-├── customer-service/          ← :8082 | kopa_flow_customers
-├── loan-service/              ← :8083 | kopa_flow_loans
-├── notification-service/      ← :8084 | kopa_flow_notifications
-└── api-gateway/               ← :1738 | routes all traffic
+├── pom.xml                    <- parent POM
+├── common-lib/                <- shared enums, DTOs, events, exceptions
+├── product-service/           <- :8081 | kopa_flow_products
+├── customer-service/          <- :8082 | kopa_flow_customers
+├── loan-service/              <- :8083 | kopa_flow_loans
+├── notification-service/      <- :8084 | kopa_flow_notifications
+└── api-gateway/               <- :1738 | routes all traffic
 ```
 
 ---
 
-*KopaFlow · Spring Boot 4.0.6 · Java 21 · MySQL 8 · Apache Kafka*
+*KopaFlow*

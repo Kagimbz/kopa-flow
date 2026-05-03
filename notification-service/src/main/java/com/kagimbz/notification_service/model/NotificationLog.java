@@ -56,6 +56,7 @@ public class NotificationLog {
     /** Matches a value from {@link NotificationLogStatus}.
      * For FAILED notifications, {@code errorMessage} holds the reason.
      */
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private NotificationLogStatus status;
 

@@ -1,5 +1,6 @@
 package com.kagimbz.loan_service.config;
 
+import io.micrometer.observation.ObservationRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,16 +19,18 @@ public class WebClientConfig {
     private String customerServiceBaseUrl;
 
     @Bean("productServiceClient")
-    public WebClient productServiceClient() {
+    public WebClient productServiceClient(ObservationRegistry observationRegistry) {
         return WebClient.builder()
                 .baseUrl(productServiceBaseUrl)
+                .observationRegistry(observationRegistry)
                 .build();
     }
 
     @Bean("customerServiceClient")
-    public WebClient customerServiceClient() {
+    public WebClient customerServiceClient(ObservationRegistry observationRegistry) {
         return WebClient.builder()
                 .baseUrl(customerServiceBaseUrl)
+                .observationRegistry(observationRegistry)
                 .build();
     }
 }
